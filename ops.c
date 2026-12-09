@@ -12,36 +12,38 @@
 
 #include "push_swap.h"
 
-static void	swap(t_node *top)
+static int	swap(t_node *top)
 {
 	int	tmp;
 
 	if (!top || top->next == top)
-		return ;
+		return (0);
 	tmp = top->value;
 	top->value = top->next->value;
 	top->next->value = tmp;
 	tmp = top->index;
 	top->index = top->next->index;
 	top->next->index = tmp;
+	return (1);
 }
 
-static void	rotate(t_node **head, int up)
+static int	rotate(t_node **head, int up)
 {
-	if (!*head)
-		return ;
+	if (!*head || (*head)->next == *head)
+		return (0);
 	if (up)
 		*head = (*head)->next;
 	else
 		*head = (*head)->prev;
+	return (1);
 }
 
-static void	push(t_node **dst, t_node **src, int *dst_size, int *src_size)
+static int	push(t_node **dst, t_node **src, int *dst_size, int *src_size)
 {
 	t_node	*node;
 
 	if (!*src)
-		return ;
+		return (0);
 	node = *src;
 	if (node->next == node)
 		*src = NULL;
@@ -55,26 +57,32 @@ static void	push(t_node **dst, t_node **src, int *dst_size, int *src_size)
 	*dst = node;
 	(*dst_size)++;
 	(*src_size)--;
+	return (1);
 }
 
 void	do_op(t_ps *ps, t_op op)
 {
+	int	done;
+
+	done = 0;
 	if (op == SA || op == SS)
-		swap(ps->a);
+		done |= swap(ps->a);
 	if (op == SB || op == SS)
-		swap(ps->b);
+		done |= swap(ps->b);
 	if (op == PA)
-		push(&ps->a, &ps->b, &ps->size_a, &ps->size_b);
+		done |= push(&ps->a, &ps->b, &ps->size_a, &ps->size_b);
 	if (op == PB)
-		push(&ps->b, &ps->a, &ps->size_b, &ps->size_a);
+		done |= push(&ps->b, &ps->a, &ps->size_b, &ps->size_a);
 	if (op == RA || op == RR)
-		rotate(&ps->a, 1);
+		done |= rotate(&ps->a, 1);
 	if (op == RB || op == RR)
-		rotate(&ps->b, 1);
+		done |= rotate(&ps->b, 1);
 	if (op == RRA || op == RRR)
-		rotate(&ps->a, 0);
+		done |= rotate(&ps->a, 0);
 	if (op == RRB || op == RRR)
-		rotate(&ps->b, 0);
+		done |= rotate(&ps->b, 0);
+	if (!done)
+		return ;
 	ps->ops[op]++;
 	write(1, &OP_NAMES[op * 4], 3 + (op >= RRA));
 }

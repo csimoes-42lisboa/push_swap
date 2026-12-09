@@ -46,7 +46,7 @@ int	main(int argc, char **argv)
 	t_ps	ps;
 
 	ps_init(&ps);
-	if (!parse_args(&ps, argc, argv))
+	if (!parse_args(&ps, argc, argv) || has_duplicates(ps.a, ps.size_a))
 	{
 		stack_free(&ps.a);
 		write(2, "Error\n", 6);

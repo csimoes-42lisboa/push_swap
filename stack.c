@@ -30,16 +30,7 @@ void	link_back(t_node **head, t_node *node)
 int	stack_add(t_ps *ps, int value)
 {
 	t_node	*node;
-	int		i;
 
-	node = ps->a;
-	i = 0;
-	while (i++ < ps->size_a)
-	{
-		if (node->value == value)
-			return (0);
-		node = node->next;
-	}
 	node = malloc(sizeof(t_node));
 	if (!node)
 		return (0);

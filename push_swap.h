@@ -68,6 +68,7 @@ int		stack_add(t_ps *ps, int value);
 void	stack_free(t_node **head);
 void	assign_index(t_node *a, int size);
 int		is_sorted(t_node *a, int size);
+int		has_duplicates(t_node *a, int size);
 void	do_op(t_ps *ps, t_op op);
 
 #endif
