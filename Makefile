@@ -6,14 +6,15 @@
 #  By: csimoes <csimoes@student.42lisboa.com>     +#+  +:+       +#+          #
 #                                           +#+#+#+#+#+   +#+                 #
 #  Created: 2026/12/08 18:00:00 by csimoes          #+#    #+#                #
-#  Updated: 2026/12/08 18:00:00 by csimoes         ###   ########.fr          #
+#  Updated: 2026/12/10 12:00:00 by csimoes         ###   ########.fr          #
 #                                                                             #
 # ****************************************************************************
 
 NAME	= push_swap
 CC		= cc
 CFLAGS	= -Wall -Wextra -Werror
-SRCS	= main.c parse.c stack.c ops.c validate.c
+SRCS	= main.c parse.c stack.c ops.c validate.c disorder.c bench.c \
+		  sort_utils.c sort_simple.c sort_medium.c sort_complex.c
 OBJS	= $(SRCS:.c=.o)
 
 all: $(NAME)

@@ -6,12 +6,11 @@
 /*   By: csimoes <csimoes@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                            +#+#+#+#+#+   +#+               */
 /*   Created: 2026/12/08 18:00:00 by csimoes          #+#    #+#              */
-/*   Updated: 2026/12/08 18:00:00 by csimoes         ###   ########.fr        */
+/*   Updated: 2026/12/10 12:00:00 by csimoes         ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
 
 static void	ps_init(t_ps *ps)
 {
@@ -22,23 +21,43 @@ static void	ps_init(t_ps *ps)
 	ps->size_a = 0;
 	ps->size_b = 0;
 	ps->strategy = ADAPTIVE;
+	ps->adaptive = 0;
+	ps->disorder = 0;
 	ps->bench = 0;
 	i = 0;
 	while (i < OP_COUNT)
 		ps->ops[i++] = 0;
 }
 
-static void	debug_print(t_node *head, int size, char name)
+/*
+** Adaptativo: escolhe pela desordem (em centesimos de %).
+** < 20% -> simples, < 50% -> medio, senao -> complexo.
+** Ate 5 numeros o simples sempre gasta menos operacoes.
+*/
+static t_strategy	choose_strategy(int disorder, int size)
 {
-	int	i;
+	if (size <= 5 || disorder < 2000)
+		return (SIMPLE);
+	if (disorder < 5000)
+		return (MEDIUM);
+	return (COMPLEX);
+}
 
-	printf("=== Stack %c (size: %d) ===\n", name, size);
-	i = 0;
-	while (i++ < size)
+static void	run_strategy(t_ps *ps)
+{
+	if (ps->strategy == ADAPTIVE)
 	{
-		printf("val=%d | idx=%d\n", head->value, head->index);
-		head = head->next;
+		ps->adaptive = 1;
+		ps->strategy = choose_strategy(ps->disorder, ps->size_a);
 	}
+	if (is_sorted(ps->a, ps->size_a))
+		return ;
+	if (ps->strategy == SIMPLE)
+		sort_simple(ps);
+	else if (ps->strategy == MEDIUM)
+		sort_medium(ps);
+	else
+		sort_complex(ps);
 }
 
 int	main(int argc, char **argv)
@@ -55,9 +74,10 @@ int	main(int argc, char **argv)
 	if (ps.size_a > 0)
 	{
 		assign_index(ps.a, ps.size_a);
-		printf("strategy=%d | bench=%d | is_sorted=%d\n",
-			ps.strategy, ps.bench, is_sorted(ps.a, ps.size_a));
-		debug_print(ps.a, ps.size_a, 'A');
+		ps.disorder = compute_disorder(ps.a, ps.size_a);
+		run_strategy(&ps);
+		if (ps.bench)
+			print_bench(&ps);
 	}
 	stack_free(&ps.a);
 	stack_free(&ps.b);

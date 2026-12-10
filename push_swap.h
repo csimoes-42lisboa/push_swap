@@ -6,7 +6,7 @@
 /*   By: csimoes <csimoes@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                            +#+#+#+#+#+   +#+               */
 /*   Created: 2026/12/08 18:00:00 by csimoes          #+#    #+#              */
-/*   Updated: 2026/12/08 18:00:00 by csimoes         ###   ########.fr        */
+/*   Updated: 2026/12/10 12:00:00 by csimoes         ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,8 @@ typedef struct s_ps
 	int			size_a;
 	int			size_b;
 	t_strategy	strategy;
+	int			adaptive;
+	int			disorder;
 	int			bench;
 	int			ops[OP_COUNT];
 }	t_ps;
@@ -70,5 +72,12 @@ void	assign_index(t_node *a, int size);
 int		is_sorted(t_node *a, int size);
 int		has_duplicates(t_node *a, int size);
 void	do_op(t_ps *ps, t_op op);
+int		compute_disorder(t_node *a, int size);
+void	bring_to_top(t_ps *ps, int index, int in_b);
+void	sort_small(t_ps *ps);
+void	sort_simple(t_ps *ps);
+void	sort_medium(t_ps *ps);
+void	sort_complex(t_ps *ps);
+void	print_bench(t_ps *ps);
 
 #endif
