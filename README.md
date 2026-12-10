@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by csimoes, <login2>.*
+*This project has been created as part of the 42 curriculum by csimoes, direzend.*
 
 # push_swap
 
@@ -148,19 +148,22 @@ limit; adaptive never uses it there (only for d < 0.2, where it stays under
 
 ## Contributions
 
-- **csimoes**: _to fill in_
-- **&lt;login2&gt;**: _to fill in_
+- **csimoes**: Responsible for the input parsing, error and validation, disorder calculation and bench output.
+- **direzend**: Responsible for the operations, algorithm implementation, index calculation and list manipulation. 
 
 ## Resources
 
 - push_swap subject (42), version 1.2.
+- [Introduction to Sorting Techniques - Geeks for Geeks](https://www.geeksforgeeks.org/dsa/introduction-to-sorting-algorithm/)
 - [Radix sort — Wikipedia](https://en.wikipedia.org/wiki/Radix_sort)
 - [Insertion sort — Wikipedia](https://en.wikipedia.org/wiki/Insertion_sort)
 - [Inversion (discrete mathematics) — Wikipedia](https://en.wikipedia.org/wiki/Inversion_(discrete_mathematics))
-- [Big O notation — Wikipedia](https://en.wikipedia.org/wiki/Big_O_notation)
+- [Big O notation — Geeks for Geeks](https://www.geeksforgeeks.org/dsa/analysis-algorithms-big-o-analysis/)
 
 ### AI usage
 
-_To fill in: describe which tasks and which parts of the project AI was used
-for (e.g. drafting the sorting algorithms, the `--bench` output and this
-README) and how the result was reviewed and tested._
+AI was used as a technical mentor throughout this project to:
+* drafting the sorting algorithms, the `--bench` output
+* Structure modular conversion functions to comply with 42's Norminette.
+* Troubleshoot compilation.
+* Draft and refine the `Makefile` and this `README.md`.
