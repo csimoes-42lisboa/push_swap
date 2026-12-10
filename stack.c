@@ -12,6 +12,10 @@
 
 #include "push_swap.h"
 
+/*
+** Inserts node at the bottom of the circular list (before head).
+** If the list is empty, node becomes the head.
+*/
 void	link_back(t_node **head, t_node *node)
 {
 	if (!*head)
@@ -27,6 +31,10 @@ void	link_back(t_node **head, t_node *node)
 	(*head)->prev = node;
 }
 
+/*
+** Creates a node with value and adds it to the bottom of a.
+** Returns 0 if malloc fails.
+*/
 int	stack_add(t_ps *ps, int value)
 {
 	t_node	*node;
@@ -41,6 +49,9 @@ int	stack_add(t_ps *ps, int value)
 	return (1);
 }
 
+/*
+** Breaks the circle and frees every node. Sets *head to NULL.
+*/
 void	stack_free(t_node **head)
 {
 	t_node	*next;
@@ -56,6 +67,10 @@ void	stack_free(t_node **head)
 	}
 }
 
+/*
+** Gives each node its index: how many values are smaller than it
+** (its position in the sorted list, from 0 to size - 1).
+*/
 void	assign_index(t_node *a, int size)
 {
 	t_node	*cmp;
@@ -78,6 +93,9 @@ void	assign_index(t_node *a, int size)
 	}
 }
 
+/*
+** Returns 1 if the values are in ascending order from the top.
+*/
 int	is_sorted(t_node *a, int size)
 {
 	int	i;

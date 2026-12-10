@@ -12,6 +12,9 @@
 
 #include "push_swap.h"
 
+/*
+** Returns 1 if any value appears twice in the stack.
+*/
 int	has_duplicates(t_node *a, int size)
 {
 	t_node	*cmp;

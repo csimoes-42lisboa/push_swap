@@ -12,6 +12,9 @@
 
 #include "push_swap.h"
 
+/*
+** Returns the integer square root of n (rounded down).
+*/
 static int	int_sqrt(int n)
 {
 	int	r;
@@ -23,10 +26,10 @@ static int	int_sqrt(int n)
 }
 
 /*
-** Fase 1: manda A inteira para B em chunks (faixas de indices).
-** size_b = quantos ja foram mandados. Aceita indices ate
-** size_b + range. Os menores (<= size_b) vao para o fundo de B (rb),
-** assim B fica grosseiramente decrescente: grandes em cima.
+** Phase 1: sends all of a to b in chunks (ranges of indexes).
+** size_b is how many were sent. Accepts indexes up to
+** size_b + range. The smaller ones (<= size_b) go to the bottom
+** of b (rb), so b ends roughly decreasing: big ones on top.
 */
 static void	push_chunks(t_ps *ps, int range)
 {
@@ -45,8 +48,8 @@ static void	push_chunks(t_ps *ps, int range)
 }
 
 /*
-** Fase 2: o maior de B e sempre o indice size_b - 1.
-** Leva ele ao topo de B e devolve para A (pa). A fica crescente.
+** Chunk sort. Phase 2: the largest in b is always index
+** size_b - 1. Brings it to the top of b and sends it to a (pa).
 */
 void	sort_medium(t_ps *ps)
 {

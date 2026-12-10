@@ -2,25 +2,25 @@
 
 # push_swap
 
-## Descrição
+## Description
 
-O `push_swap` recebe uma lista de inteiros (pilha **a**) e imprime na saída
-padrão a sequência de operações (`sa sb ss pa pb ra rb rr rra rrb rrr`) que
-ordena a pilha **a** em ordem crescente usando uma pilha auxiliar **b**.
+`push_swap` takes a list of integers (stack **a**) and prints on the standard
+output the sequence of operations (`sa sb ss pa pb ra rb rr rra rrb rrr`) that
+sorts stack **a** in ascending order, using an auxiliary stack **b**.
 
-O programa tem quatro estratégias:
+The program has four strategies:
 
-| Flag          | Algoritmo                    | Classe (em nº de operações) |
-|---------------|------------------------------|-----------------------------|
-| `--simple`    | Selection sort               | O(n²)                       |
-| `--medium`    | Chunks (faixas de índices)   | O(n√n)                      |
-| `--complex`   | Radix sort LSD (base 2)      | O(n log n)                  |
-| `--adaptive`  | Escolhe pela desordem        | depende da faixa (padrão)   |
+| Flag          | Algorithm                    | Class (in number of operations) |
+|---------------|------------------------------|---------------------------------|
+| `--simple`    | Selection sort               | O(n²)                           |
+| `--medium`    | Chunks (ranges of indexes)   | O(n√n)                          |
+| `--complex`   | LSD radix sort (base 2)      | O(n log n)                      |
+| `--adaptive`  | Picks one by disorder        | depends on the regime (default) |
 
-`--bench` imprime no **stderr**, depois de ordenar: desordem, estratégia,
-total de operações e a contagem de cada operação.
+`--bench` prints to **stderr**, after sorting: the disorder, the strategy, the
+total number of operations and the count of each operation.
 
-## Instruções
+## Instructions
 
 ```bash
 make
@@ -29,124 +29,126 @@ make
 ./push_swap --bench $(shuf -i 0-9999 -n 500) 2> bench.txt | wc -l
 ```
 
-- Sem argumentos: não imprime nada.
-- Lista já ordenada: não imprime nenhuma operação.
-- Erro (não-número, fora de `int`, duplicado): `Error\n` no stderr.
+- No arguments: prints nothing.
+- Already sorted list: prints no operation.
+- Error (not a number, outside `int` range, duplicate): `Error\n` on stderr.
 
-Regras do Makefile: `all`, `clean`, `fclean`, `re`.
+Makefile rules: `all`, `clean`, `fclean`, `re`.
 
-## Algoritmos
+## Algorithms
 
-Antes de ordenar, cada número recebe um **índice** (sua posição na lista
-ordenada: 0 é o menor, n-1 o maior). Todos os algoritmos trabalham com esses
-índices, o que deixa as contas simples (ex.: o radix só olha bits de 0..n-1).
+Before sorting, each number gets an **index**: its position in the sorted list
+(0 is the smallest, n-1 the largest). Every algorithm works on these indexes,
+which keeps the logic simple (e.g. radix only looks at the bits of 0..n-1).
 
-### Desordem
+### Disorder
 
-Conta os pares `(i, j)` com `i` antes de `j` e `a[i] > a[j]` ("erros") e divide
-pelo total de pares `n(n-1)/2`. 0 = ordenada, 1 = ordem inversa. É calculada
-antes de qualquer operação. No código ela fica em centésimos de porcento
-(inteiro de 0 a 10000), para evitar `float` e imprimir fácil com 2 casas.
+Counts the pairs `(i, j)` where `i` comes before `j` and `a[i] > a[j]`
+("mistakes") and divides by the total number of pairs `n(n-1)/2`.
+0 = sorted, 1 = reversed. It is computed before any operation. In the code it
+is stored in hundredths of a percent (an integer from 0 to 10000), to avoid
+`float` and to print it easily with 2 decimals.
 
-### Simples — selection sort, O(n²)
+### Simple: selection sort, O(n²)
 
-1. Enquanto **a** tiver mais de 3 elementos e não estiver ordenada: gira **a**
-   pelo caminho mais curto até o menor ficar no topo e faz `pb`.
-2. Ordena os 3 que sobram com no máximo 2 operações.
-3. `pa` até **b** ficar vazia.
+1. While **a** has more than 3 elements and is not sorted: rotate **a** the
+   shortest way until the smallest is on top, then `pb`.
+2. Sort the remaining 3 with at most 2 operations.
+3. `pa` until **b** is empty.
 
-Complexidade: levar o menor ao topo custa no máximo n/2 rotações; isso é feito
-até n vezes, mais n `pb` e n `pa` → no máximo n²/2 + 2n = **O(n²)** operações.
-Memória: O(n) (os nós das duas pilhas).
+Complexity: bringing the smallest to the top costs at most n/2 rotations; this
+is done up to n times, plus n `pb` and n `pa` → at most n²/2 + 2n = **O(n²)**
+operations. Memory: O(n) (the nodes of both stacks).
 
-Por que selection e não insertion: a ideia cabe numa frase ("sempre manda o
-menor para b") e o "menor que falta" é sempre o índice igual ao tamanho de b,
-então não precisa procurar o mínimo.
+Why selection instead of insertion: the idea fits in one sentence ("always send
+the smallest to b"), and the smallest one left is always the index equal to the
+size of b, so there is no need to search for the minimum.
 
-### Médio — chunks, O(n√n)
+### Medium: chunks, O(n√n)
 
-1. Largura do chunk `k = 1,5·√n`. Enquanto **a** não estiver vazia, olha o topo:
-   - índice ≤ tamanho de b → `pb` + `rb` (vai para o fundo de b);
-   - índice ≤ tamanho de b + k → `pb` (fica no topo de b);
-   - senão → `ra`.
-2. Agora **b** está "quase decrescente". O maior de **b** é sempre o índice
-   `tamanho de b - 1`: gira **b** pelo caminho mais curto até ele e faz `pa`.
+1. Chunk width `k = 1.5·√n`. While **a** is not empty, look at its top:
+   - index ≤ size of b → `pb` + `rb` (goes to the bottom of b);
+   - index ≤ size of b + k → `pb` (stays on top of b);
+   - otherwise → `ra`.
+2. Now **b** is "almost decreasing". The largest in **b** is always the index
+   `size of b - 1`: rotate **b** the shortest way to it and `pa`.
 
-Complexidade: cada volta completa em **a** manda para **b** pelo menos k
-elementos, então há no máximo n/k voltas de até n rotações → O(n²/k) = O(n√n).
-Na fase 2, **b** está organizada por faixas de tamanho ~k, então o maior está a
-O(√n) posições do topo ou do fundo → n·O(√n). Total **O(n√n)**. Memória: O(n).
+Complexity: each full turn over **a** sends at least k elements to **b**, so
+there are at most n/k turns of up to n rotations → O(n²/k) = O(n√n).
+In phase 2, **b** is organized in ranges of size ~k, so the largest is O(√n)
+positions away from the top or the bottom → n·O(√n). Total **O(n√n)**.
+Memory: O(n).
 
-### Complexo — radix sort LSD, O(n log n)
+### Complex: LSD radix sort, O(n log n)
 
-Para cada bit do índice (do menos significativo ao mais): passa por toda a
-pilha **a**; bit 0 → `pb`, bit 1 → `ra`. Depois `pa` até esvaziar **b**.
-Como cada passada é estável, depois do último bit a pilha está ordenada.
+For each bit of the index (least significant first): go through all of stack
+**a**; bit 0 → `pb`, bit 1 → `ra`. Then `pa` until **b** is empty.
+Each pass is stable, so after the last bit the stack is sorted.
 
-Complexidade: são ⌈log₂ n⌉ passadas, cada uma com n operações (`ra`/`pb`) e no
-máximo n `pa` → no máximo 2n·log₂ n = **O(n log n)**. Memória: O(n).
+Complexity: there are ⌈log₂ n⌉ passes, each with n operations (`ra`/`pb`) and
+at most n `pa` → at most 2n·log₂ n = **O(n log n)**. Memory: O(n).
 
-### Adaptativo
+### Adaptive
 
-| Desordem          | Estratégia usada | Classe     |
-|-------------------|------------------|------------|
-| d < 0,2           | Simples          | O(n²)      |
-| 0,2 ≤ d < 0,5     | Médio            | O(n√n)     |
-| d ≥ 0,5           | Complexo         | O(n log n) |
+| Disorder          | Strategy used | Class      |
+|-------------------|---------------|------------|
+| d < 0.2           | Simple        | O(n²)      |
+| 0.2 ≤ d < 0.5     | Medium        | O(n√n)     |
+| d ≥ 0.5           | Complex       | O(n log n) |
 
-Justificativa dos limiares (0,2 e 0,5, os do subject):
+Rationale for the thresholds (0.2 and 0.5, the ones from the subject):
 
-- **d < 0,2**: a lista já está quase em ordem. O selection sort para assim que
-  **a** fica ordenada e o menor costuma estar perto do topo, então gasta pouco
-  (ex.: ~140 ops para 100 números com d ≈ 0). O pior caso continua O(n²).
-- **0,2 ≤ d < 0,5**: bagunça média; os chunks aproveitam que os números ainda
-  estão "na região certa" e custam O(n√n).
-- **d ≥ 0,5**: lista bem bagunçada; o radix tem custo fixo (não depende da
-  ordem inicial) e é O(n log n).
-- **n ≤ 5**: usa sempre o simples, que gasta menos (no máximo 2 ops para 3
-  números e 10 para 5).
+- **d < 0.2**: the list is almost in order. Selection sort stops as soon as
+  **a** is sorted, and the smallest is usually near the top, so it is cheap
+  (e.g. ~140 ops for 100 numbers with d ≈ 0). The worst case is still O(n²).
+- **0.2 ≤ d < 0.5**: medium mess; chunks take advantage of numbers still being
+  "in the right region" and cost O(n√n).
+- **d ≥ 0.5**: very messy list; radix has a fixed cost (it does not depend on
+  the initial order) and is O(n log n).
+- **n ≤ 5**: always uses simple, which is cheaper (at most 2 ops for 3 numbers
+  and 10 for 5).
 
-### Resultados medidos (pior caso em 20 listas aleatórias)
+### Measured results (worst case over 20 random lists)
 
-| Estratégia | 100 números | 500 números |
-|------------|-------------|-------------|
-| simples    | 1548        | 32825       |
-| médio      | 607         | 5092        |
-| complexo   | 1084        | 6784        |
+| Strategy | 100 numbers | 500 numbers |
+|----------|-------------|-------------|
+| simple   | 1548        | 32825       |
+| medium   | 607         | 5092        |
+| complex  | 1084        | 6784        |
 
-Listas aleatórias têm desordem ≈ 0,5, então o adaptativo usa o complexo nelas.
+Random lists have disorder ≈ 0.5, so adaptive uses complex on them.
 
-## Organização do código
+## Code organization
 
-| Arquivo          | Conteúdo                                         |
-|------------------|--------------------------------------------------|
-| `main.c`         | inicialização, escolha da estratégia             |
-| `parse.c`        | leitura das flags e dos números                  |
-| `validate.c`     | checagem de duplicados                           |
-| `stack.c`        | lista circular, índices, `is_sorted`             |
-| `ops.c`          | as 11 operações (só imprime se fez algo)         |
-| `disorder.c`     | cálculo da desordem                              |
-| `sort_utils.c`   | `bring_to_top` e ordenação de 2–3 elementos      |
-| `sort_simple.c`  | selection sort                                   |
-| `sort_medium.c`  | chunks                                           |
-| `sort_complex.c` | radix                                            |
-| `bench.c`        | saída do `--bench`                               |
+| File             | Content                                        |
+|------------------|------------------------------------------------|
+| `main.c`         | initialization, strategy choice                |
+| `parse.c`        | reading flags and numbers                      |
+| `validate.c`     | duplicate check                                |
+| `stack.c`        | circular list, indexes, `is_sorted`            |
+| `ops.c`          | the 11 operations (prints only if it did something) |
+| `disorder.c`     | disorder computation                           |
+| `sort_utils.c`   | `bring_to_top` and sorting 2–3 elements        |
+| `sort_simple.c`  | selection sort                                 |
+| `sort_medium.c`  | chunks                                         |
+| `sort_complex.c` | radix                                          |
+| `bench.c`        | `--bench` output                               |
 
-## Contribuições
+## Contributions
 
-- **csimoes**: _a preencher_
-- **&lt;login2&gt;**: _a preencher_
+- **csimoes**: _to fill in_
+- **&lt;login2&gt;**: _to fill in_
 
-## Recursos
+## Resources
 
-- Subject push_swap (42), versão 1.2.
+- push_swap subject (42), version 1.2.
 - [Radix sort — Wikipedia](https://en.wikipedia.org/wiki/Radix_sort)
 - [Selection sort — Wikipedia](https://en.wikipedia.org/wiki/Selection_sort)
 - [Inversion (discrete mathematics) — Wikipedia](https://en.wikipedia.org/wiki/Inversion_(discrete_mathematics))
 - [Big O notation — Wikipedia](https://en.wikipedia.org/wiki/Big_O_notation)
 
-### Uso de IA
+### AI usage
 
-_A preencher: descrever em quais tarefas e partes do projeto a IA foi usada
-(ex.: rascunho dos algoritmos de ordenação, do `--bench` e deste README) e como
-o resultado foi revisado e testado._
+_To fill in: describe which tasks and which parts of the project AI was used
+for (e.g. drafting the sorting algorithms, the `--bench` output and this
+README) and how the result was reviewed and tested._

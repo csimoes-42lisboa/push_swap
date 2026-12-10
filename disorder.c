@@ -13,9 +13,9 @@
 #include "push_swap.h"
 
 /*
-** Conta os pares (i, j) com i antes de j e a[i] > a[j] ("erros").
-** Devolve erros / total_de_pares em centesimos de porcento:
-** 0 = ordenada, 10000 = 100.00% (ordem inversa).
+** Counts the pairs (i, j) where i comes before j and a[i] > a[j]
+** ("mistakes") and divides by the number of pairs n(n-1)/2.
+** Returns hundredths of a percent: 0 = sorted, 10000 = reversed.
 */
 int	compute_disorder(t_node *a, int size)
 {

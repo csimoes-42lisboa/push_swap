@@ -13,9 +13,9 @@
 #include "push_swap.h"
 
 /*
-** Gira a pilha (a ou b) pelo caminho mais curto ate o no com esse
-** indice ficar no topo. Metade de cima: ra/rb. Metade de baixo: rra/rrb.
-** in_b vale 0 ou 1: RA + 1 = RB e RRA + 1 = RRB (ordem do enum).
+** Rotates stack a (in_b = 0) or b (in_b = 1) the shortest way
+** until the node with this index is on top. Upper half: ra/rb,
+** lower half: rra/rrb. RA + 1 = RB and RRA + 1 = RRB (enum order).
 */
 void	bring_to_top(t_ps *ps, int index, int in_b)
 {
@@ -45,8 +45,8 @@ void	bring_to_top(t_ps *ps, int index, int in_b)
 }
 
 /*
-** Ordena 2 ou 3 elementos em A com no maximo 2 operacoes:
-** leva o maior para baixo e depois troca os dois de cima se preciso.
+** Sorts 2 or 3 elements of a with at most 2 operations:
+** moves the largest to the bottom, then swaps the top two if needed.
 */
 void	sort_small(t_ps *ps)
 {

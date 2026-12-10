@@ -12,6 +12,9 @@
 
 #include "push_swap.h"
 
+/*
+** Returns 1 if the two strings are equal, 0 otherwise.
+*/
 static int	str_eq(const char *a, const char *b)
 {
 	while (*a && *a == *b)
@@ -22,6 +25,10 @@ static int	str_eq(const char *a, const char *b)
 	return (*a == *b);
 }
 
+/*
+** If s is a known flag, applies it and returns 1.
+** Otherwise returns 0 (s must then be a list of numbers).
+*/
 static int	set_flag(t_ps *ps, const char *s)
 {
 	if (str_eq(s, "--simple"))
@@ -39,6 +46,10 @@ static int	set_flag(t_ps *ps, const char *s)
 	return (1);
 }
 
+/*
+** Reads one integer (optional sign + digits) from *str.
+** Fails on non-digits or int overflow. Moves *str past the number.
+*/
 static int	read_int(const char **str, int *out)
 {
 	const char	*s;
@@ -67,6 +78,10 @@ static int	read_int(const char **str, int *out)
 	return (1);
 }
 
+/*
+** Reads every space-separated number of s into stack a.
+** Returns 0 on error or if s has no number at all.
+*/
 static int	parse_str(t_ps *ps, const char *s)
 {
 	int	value;
@@ -86,6 +101,10 @@ static int	parse_str(t_ps *ps, const char *s)
 	return (found);
 }
 
+/*
+** Goes through argv: each argument is a flag or numbers.
+** Returns 0 on the first invalid argument.
+*/
 int	parse_args(t_ps *ps, int argc, char **argv)
 {
 	int	i;

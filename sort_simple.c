@@ -13,11 +13,10 @@
 #include "push_swap.h"
 
 /*
-** Selection sort: enquanto A tiver mais de 3 elementos e nao estiver
-** ordenada, leva o menor de A ao topo e manda para B.
-** O menor que falta em A e sempre o indice igual a size_b
-** (ja mandamos 0, 1, ..., size_b - 1).
-** Depois ordena os 3 que sobram e devolve tudo de B (pa).
+** Selection sort: while a has more than 3 elements and is not
+** sorted, brings the smallest of a to the top and sends it to b.
+** The smallest left in a is always index size_b (0 .. size_b - 1
+** are already in b). Then sorts the last 3 and brings b back.
 */
 void	sort_simple(t_ps *ps)
 {

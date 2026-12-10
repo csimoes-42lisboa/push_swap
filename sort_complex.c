@@ -13,9 +13,9 @@
 #include "push_swap.h"
 
 /*
-** Radix sort LSD em base 2 sobre os indices (0 .. n-1).
-** Para cada bit: quem tem o bit 0 vai para B (pb), quem tem 1 fica
-** em A (ra). Depois volta tudo (pa). Repete para cada bit.
+** LSD radix sort in base 2 on the indexes (0 .. n-1).
+** For each bit: bit 0 goes to b (pb), bit 1 stays in a (ra),
+** then everything comes back (pa). Repeats for every bit.
 */
 void	sort_complex(t_ps *ps)
 {

@@ -12,6 +12,10 @@
 
 #include "push_swap.h"
 
+/*
+** Sets every field of the program state to its starting value:
+** empty stacks, adaptive strategy, no bench, all counters at 0.
+*/
 static void	ps_init(t_ps *ps)
 {
 	int	i;
@@ -30,9 +34,9 @@ static void	ps_init(t_ps *ps)
 }
 
 /*
-** Adaptativo: escolhe pela desordem (em centesimos de %).
-** < 20% -> simples, < 50% -> medio, senao -> complexo.
-** Ate 5 numeros o simples sempre gasta menos operacoes.
+** Adaptive choice by disorder (hundredths of a percent):
+** < 20% -> simple, < 50% -> medium, otherwise -> complex.
+** Up to 5 numbers simple always uses fewer operations.
 */
 static t_strategy	choose_strategy(int disorder, int size)
 {
@@ -43,6 +47,10 @@ static t_strategy	choose_strategy(int disorder, int size)
 	return (COMPLEX);
 }
 
+/*
+** Resolves the adaptive choice, then runs the chosen sort.
+** Does nothing if stack a is already sorted.
+*/
 static void	run_strategy(t_ps *ps)
 {
 	if (ps->strategy == ADAPTIVE)
@@ -60,6 +68,10 @@ static void	run_strategy(t_ps *ps)
 		sort_complex(ps);
 }
 
+/*
+** Parses the arguments (prints Error on failure), gives each number
+** its index, measures the disorder, sorts and prints the bench.
+*/
 int	main(int argc, char **argv)
 {
 	t_ps	ps;
