@@ -103,6 +103,41 @@ Complexity: phase 1 is at most n operations. There are ⌈log₂ n⌉ passes, ea
 with n operations (`pa`/`rb`) and at most n `pb` → at most n + 2n·log₂ n =
 **O(n log n)**. Memory: O(n).
 
+### Adjustment: the 3 largest always stay in a
+
+The subject says the adaptive mode must choose only by disorder, so there is
+no "if n ≤ 5" anywhere. But the plain versions of chunks and radix are bad on
+tiny lists (up to 11 and 10 operations for 3 numbers, 19 and 25 for 5), and
+the evaluation expects small lists to be cheap. So both algorithms were
+changed in the same way, for **every** n:
+
+- the 3 largest numbers (indexes n-3, n-2, n-1) never go to **b**;
+- once the others are in **b**, those 3 are sorted in **a** with the 2–3
+  element sort (at most 2 operations);
+- everything that comes back from **b** is smaller, so it goes on top of them
+  and the final stack is sorted.
+
+With 3 numbers nothing goes to **b** and only the small sort runs; with 5
+numbers only 2 go to **b**. This is not a special case: it is the same step
+for 3 or 500 numbers, and it costs O(n), so it does not change any complexity
+class.
+
+Why the radix now runs in **b**: the 3 largest are parked in **a**; if the
+radix passes went through **a** they would be mixed with the other numbers
+and break the order. Running the passes in **b** keeps them apart. The
+direction is reversed (bit 1 → `pa`, bit 0 → `rb`), so **b** ends with the
+largest on top and the final `pa`s build **a** in increasing order.
+
+| Worst case       | 3 numbers | 5 numbers | 100 numbers | 500 numbers |
+|------------------|-----------|-----------|-------------|-------------|
+| chunks before    | 11        | 19        | 607         | 5092        |
+| chunks after     | 2         | 11        | 601         | 5062        |
+| radix before     | 10        | 25        | 1084        | 6784        |
+| radix after      | 2         | 10        | 1118        | 7187        |
+
+The radix gets a little more expensive on big lists (the extra pass that
+moves numbers to **b** first), but stays well under the limits.
+
 ### Adaptive
 
 | Disorder          | Strategy used | Class      |
