@@ -51,9 +51,8 @@ static t_strategy	choose_strategy(t_ps *ps)
 
 /*
 ** Resolves the adaptive choice, then runs the chosen sort.
-** Does nothing if stack a is already sorted. Up to 5 numbers every
-** strategy uses the small sort (at most 10 operations): for such a
-** tiny n all classes are constant and this is the cheapest.
+** Does nothing if stack a is already sorted. The sort is picked
+** only by the strategy, whatever the size of the list.
 */
 static void	run_strategy(t_ps *ps)
 {
@@ -64,7 +63,7 @@ static void	run_strategy(t_ps *ps)
 	}
 	if (is_sorted(ps->a, ps->size_a))
 		return ;
-	if (ps->size_a <= 5 || ps->strategy == SIMPLE)
+	if (ps->strategy == SIMPLE)
 		sort_simple(ps);
 	else if (ps->strategy == MEDIUM)
 		sort_medium(ps);

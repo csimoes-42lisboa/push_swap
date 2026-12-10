@@ -113,10 +113,9 @@ Rationale for the thresholds (0.2 and 0.5, the ones from the subject):
   "in the right region" and cost O(n√n).
 - **d ≥ 0.5**: very messy list; radix has a fixed cost (it does not depend on
   the initial order) and is O(n log n).
-- **n ≤ 5**: the strategy (and the class shown by `--bench`) is still chosen
-  by disorder, but every strategy then runs the simple sort (insertion around a
-  3-element sort): at most 2 ops for 3 numbers and 11 for 5. For such a tiny n every class
-  is a constant, so this does not change any complexity bound.
+- **Small lists**: there is no special case for size. In adaptive mode the
+  choice depends only on disorder, so even 3 or 5 numbers may be sorted with
+  chunks or radix (more operations than needed, but it follows the subject).
 
 ### Measured results (worst case over 20 random lists)
 
