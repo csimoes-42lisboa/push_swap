@@ -12,7 +12,7 @@ The program has four strategies:
 
 | Flag          | Algorithm                    | Class (in number of operations) |
 |---------------|------------------------------|---------------------------------|
-| `--simple`    | Selection sort               | O(n²)                           |
+| `--simple`    | Insertion sort               | O(n²)                           |
 | `--medium`    | Chunks (ranges of indexes)   | O(n√n)                          |
 | `--complex`   | LSD radix sort (base 2)      | O(n log n)                      |
 | `--adaptive`  | Picks one by disorder        | depends on the regime (default) |
@@ -53,20 +53,23 @@ the two integers (mistakes and pairs) and never uses `float`:
 - `--bench` prints the percentage rounded to 2 decimals
   (`(mistakes·10000 + pairs/2) / pairs` hundredths of a percent).
 
-### Simple: selection sort, O(n²)
+### Simple: insertion sort, O(n²)
 
-1. While **a** has more than 3 elements and is not sorted: rotate **a** the
-   shortest way until the smallest is on top, then `pb`.
-2. Sort the remaining 3 with at most 2 operations.
-3. `pa` until **b** is empty.
+1. `pb` everything except 3 numbers, and sort those 3 with at most 2
+   operations.
+2. For each number on top of **b**: find its place in **a** (the next larger
+   number; if it is the new largest, the smallest), rotate **a** the shortest
+   way until that number is on top, then `pa`.
+3. Rotate **a** the shortest way until the smallest (index 0) is on top.
 
-Complexity: bringing the smallest to the top costs at most n/2 rotations; this
-is done up to n times, plus n `pb` and n `pa` → at most n²/2 + 2n = **O(n²)**
-operations. Memory: O(n) (the nodes of both stacks).
+Complexity: each insertion costs at most n/2 rotations + 1 `pa`, done n times,
+plus n `pb` → at most n²/2 + 2n = **O(n²)** operations. Memory: O(n) (the
+nodes of both stacks).
 
-Why selection instead of insertion: the idea fits in one sentence ("always send
-the smallest to b"), and the smallest one left is always the index equal to the
-size of b, so there is no need to search for the minimum.
+Why insertion instead of selection: insertion only pays for how far each number
+is from its neighbours in **a**, so on low-disorder lists it is much cheaper.
+With 500 numbers and disorder just under 20%, selection sort reached ~23000
+operations; insertion stays under ~10500 (the limit is 12000).
 
 ### Medium: chunks, O(n√n)
 
@@ -102,27 +105,31 @@ at most n `pa` → at most 2n·log₂ n = **O(n log n)**. Memory: O(n).
 
 Rationale for the thresholds (0.2 and 0.5, the ones from the subject):
 
-- **d < 0.2**: the list is almost in order. Selection sort stops as soon as
-  **a** is sorted, and the smallest is usually near the top, so it is cheap
-  (e.g. ~140 ops for 100 numbers with d ≈ 0). The worst case is still O(n²).
+- **d < 0.2**: the list is almost in order. Insertion sort only pays for the
+  distance between each number and its place in **a**, which is small when
+  there is little disorder (≤ ~10500 ops for 500 numbers with d < 0.2).
+  The worst case is still O(n²).
 - **0.2 ≤ d < 0.5**: medium mess; chunks take advantage of numbers still being
   "in the right region" and cost O(n√n).
 - **d ≥ 0.5**: very messy list; radix has a fixed cost (it does not depend on
   the initial order) and is O(n log n).
 - **n ≤ 5**: the strategy (and the class shown by `--bench`) is still chosen
-  by disorder, but every strategy then runs the small sort (selection + 3-element
-  sort): at most 2 ops for 3 numbers and 10 for 5. For such a tiny n every class
+  by disorder, but every strategy then runs the simple sort (insertion around a
+  3-element sort): at most 2 ops for 3 numbers and 11 for 5. For such a tiny n every class
   is a constant, so this does not change any complexity bound.
 
 ### Measured results (worst case over 20 random lists)
 
 | Strategy | 100 numbers | 500 numbers |
 |----------|-------------|-------------|
-| simple   | 1548        | 32825       |
+| simple   | 1664        | 33357       |
 | medium   | 607         | 5092        |
 | complex  | 1084        | 6784        |
 
 Random lists have disorder ≈ 0.5, so adaptive uses complex on them.
+`--simple` is O(n²), so with 500 random numbers it is expected to go above the
+limit; adaptive never uses it there (only for d < 0.2, where it stays under
+~10500 operations).
 
 ## Code organization
 
@@ -135,7 +142,7 @@ Random lists have disorder ≈ 0.5, so adaptive uses complex on them.
 | `ops.c`          | the 11 operations (prints only if it did something) |
 | `disorder.c`     | disorder computation                           |
 | `sort_utils.c`   | `bring_to_top` and sorting 2–3 elements        |
-| `sort_simple.c`  | selection sort                                 |
+| `sort_simple.c`  | insertion sort                                 |
 | `sort_medium.c`  | chunks                                         |
 | `sort_complex.c` | radix                                          |
 | `bench.c`        | `--bench` output                               |
@@ -149,7 +156,7 @@ Random lists have disorder ≈ 0.5, so adaptive uses complex on them.
 
 - push_swap subject (42), version 1.2.
 - [Radix sort — Wikipedia](https://en.wikipedia.org/wiki/Radix_sort)
-- [Selection sort — Wikipedia](https://en.wikipedia.org/wiki/Selection_sort)
+- [Insertion sort — Wikipedia](https://en.wikipedia.org/wiki/Insertion_sort)
 - [Inversion (discrete mathematics) — Wikipedia](https://en.wikipedia.org/wiki/Inversion_(discrete_mathematics))
 - [Big O notation — Wikipedia](https://en.wikipedia.org/wiki/Big_O_notation)
 
