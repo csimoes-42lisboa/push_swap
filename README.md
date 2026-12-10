@@ -45,9 +45,13 @@ which keeps the logic simple (e.g. radix only looks at the bits of 0..n-1).
 
 Counts the pairs `(i, j)` where `i` comes before `j` and `a[i] > a[j]`
 ("mistakes") and divides by the total number of pairs `n(n-1)/2`.
-0 = sorted, 1 = reversed. It is computed before any operation. In the code it
-is stored in hundredths of a percent (an integer from 0 to 10000), to avoid
-`float` and to print it easily with 2 decimals.
+0 = sorted, 1 = reversed. It is computed before any operation. The code keeps
+the two integers (mistakes and pairs) and never uses `float`:
+
+- the adaptive choice compares them exactly (`d < 0.2` ⇔ `5·mistakes < pairs`,
+  `d < 0.5` ⇔ `2·mistakes < pairs`), so rounding never changes the strategy;
+- `--bench` prints the percentage rounded to 2 decimals
+  (`(mistakes·10000 + pairs/2) / pairs` hundredths of a percent).
 
 ### Simple: selection sort, O(n²)
 
@@ -105,8 +109,10 @@ Rationale for the thresholds (0.2 and 0.5, the ones from the subject):
   "in the right region" and cost O(n√n).
 - **d ≥ 0.5**: very messy list; radix has a fixed cost (it does not depend on
   the initial order) and is O(n log n).
-- **n ≤ 5**: always uses simple, which is cheaper (at most 2 ops for 3 numbers
-  and 10 for 5).
+- **n ≤ 5**: the strategy (and the class shown by `--bench`) is still chosen
+  by disorder, but every strategy then runs the small sort (selection + 3-element
+  sort): at most 2 ops for 3 numbers and 10 for 5. For such a tiny n every class
+  is a constant, so this does not change any complexity bound.
 
 ### Measured results (worst case over 20 random lists)
 

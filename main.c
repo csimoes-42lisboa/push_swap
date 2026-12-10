@@ -26,6 +26,8 @@ static void	ps_init(t_ps *ps)
 	ps->size_b = 0;
 	ps->strategy = ADAPTIVE;
 	ps->adaptive = 0;
+	ps->mistakes = 0;
+	ps->pairs = 0;
 	ps->disorder = 0;
 	ps->bench = 0;
 	i = 0;
@@ -34,33 +36,35 @@ static void	ps_init(t_ps *ps)
 }
 
 /*
-** Adaptive choice by disorder (hundredths of a percent):
-** < 20% -> simple, < 50% -> medium, otherwise -> complex.
-** Up to 5 numbers simple always uses fewer operations.
+** Adaptive choice by the exact disorder d = mistakes / pairs
+** (compared without division, so there is no rounding):
+** d < 0.2 -> simple, d < 0.5 -> medium, otherwise -> complex.
 */
-static t_strategy	choose_strategy(int disorder, int size)
+static t_strategy	choose_strategy(t_ps *ps)
 {
-	if (size <= 5 || disorder < 2000)
+	if (ps->mistakes * 5 < ps->pairs || ps->pairs == 0)
 		return (SIMPLE);
-	if (disorder < 5000)
+	if (ps->mistakes * 2 < ps->pairs)
 		return (MEDIUM);
 	return (COMPLEX);
 }
 
 /*
 ** Resolves the adaptive choice, then runs the chosen sort.
-** Does nothing if stack a is already sorted.
+** Does nothing if stack a is already sorted. Up to 5 numbers every
+** strategy uses the small sort (at most 10 operations): for such a
+** tiny n all classes are constant and this is the cheapest.
 */
 static void	run_strategy(t_ps *ps)
 {
 	if (ps->strategy == ADAPTIVE)
 	{
 		ps->adaptive = 1;
-		ps->strategy = choose_strategy(ps->disorder, ps->size_a);
+		ps->strategy = choose_strategy(ps);
 	}
 	if (is_sorted(ps->a, ps->size_a))
 		return ;
-	if (ps->strategy == SIMPLE)
+	if (ps->size_a <= 5 || ps->strategy == SIMPLE)
 		sort_simple(ps);
 	else if (ps->strategy == MEDIUM)
 		sort_medium(ps);
@@ -86,7 +90,7 @@ int	main(int argc, char **argv)
 	if (ps.size_a > 0)
 	{
 		assign_index(ps.a, ps.size_a);
-		ps.disorder = compute_disorder(ps.a, ps.size_a);
+		compute_disorder(&ps);
 		run_strategy(&ps);
 		if (ps.bench)
 			print_bench(&ps);

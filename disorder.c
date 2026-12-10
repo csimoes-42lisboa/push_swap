@@ -14,33 +14,32 @@
 
 /*
 ** Counts the pairs (i, j) where i comes before j and a[i] > a[j]
-** ("mistakes") and divides by the number of pairs n(n-1)/2.
-** Returns hundredths of a percent: 0 = sorted, 10000 = reversed.
+** ("mistakes") and the total number of pairs n(n-1)/2.
+** Also stores the disorder rounded to hundredths of a percent
+** (0 = sorted, 10000 = reversed), used only for printing.
 */
-int	compute_disorder(t_node *a, int size)
+void	compute_disorder(t_ps *ps)
 {
+	t_node	*a;
 	t_node	*cmp;
-	long	mistakes;
-	long	pairs;
 	int		i;
 	int		j;
 
-	if (size < 2)
-		return (0);
-	mistakes = 0;
+	a = ps->a;
 	i = 0;
-	while (i++ < size)
+	while (i++ < ps->size_a)
 	{
 		cmp = a->next;
 		j = i;
-		while (j++ < size)
+		while (j++ < ps->size_a)
 		{
 			if (a->value > cmp->value)
-				mistakes++;
+				ps->mistakes++;
 			cmp = cmp->next;
 		}
 		a = a->next;
 	}
-	pairs = (long)size * (size - 1) / 2;
-	return ((int)(mistakes * 10000 / pairs));
+	ps->pairs = (long)ps->size_a * (ps->size_a - 1) / 2;
+	if (ps->pairs > 0)
+		ps->disorder = (ps->mistakes * 10000 + ps->pairs / 2) / ps->pairs;
 }
