@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                     :::      ::::::::      */
+/*                                                        :::      ::::::::   */
 /*   stack.c                                            :+:      :+:    :+:   */
-/*                                                +:+ +:+         +:+         */
+/*                                                    +:+ +:+         +:+     */
 /*   By: csimoes <csimoes@student.42lisboa.com>     +#+  +:+       +#+        */
-/*                                            +#+#+#+#+#+   +#+               */
-/*   Created: 2026/12/08 18:00:00 by csimoes          #+#    #+#              */
-/*   Updated: 2026/12/08 18:00:00 by csimoes         ###   ########.fr        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/08 18:00:00 by csimoes           #+#    #+#             */
+/*   Updated: 2026/12/10 12:58:47 by csimoes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,7 @@ void	assign_index(t_node *a, int size)
 	int		j;
 
 	i = 0;
-	while (i++ < size)
+	while (i < size)
 	{
 		a->index = 0;
 		cmp = a->next;
@@ -90,6 +90,7 @@ void	assign_index(t_node *a, int size)
 			cmp = cmp->next;
 		}
 		a = a->next;
+		i++;
 	}
 }
 
@@ -101,11 +102,12 @@ int	is_sorted(t_node *a, int size)
 	int	i;
 
 	i = 1;
-	while (i++ < size)
+	while (i < size)
 	{
 		if (a->value > a->next->value)
 			return (0);
 		a = a->next;
+		i++;
 	}
 	return (1);
 }
