@@ -26,16 +26,19 @@ static int	int_sqrt(int n)
 }
 
 /*
-** Phase 1: sends all of a to b in chunks (ranges of indexes).
-** size_b is how many were sent. Accepts indexes up to
-** size_b + range. The smaller ones (<= size_b) go to the bottom
-** of b (rb), so b ends roughly decreasing: big ones on top.
+** Phase 1: sends a to b in chunks (ranges of indexes), except the
+** 3 largest (index >= big), which always stay in a (ra).
+** Accepts indexes up to size_b + range. The smaller ones
+** (<= size_b) go to the bottom of b (rb), so b ends roughly
+** decreasing: big ones on top.
 */
-static void	push_chunks(t_ps *ps, int range)
+static void	push_chunks(t_ps *ps, int range, int big)
 {
-	while (ps->size_a > 0)
+	while (ps->size_a > 3)
 	{
-		if (ps->a->index <= ps->size_b)
+		if (ps->a->index >= big)
+			do_op(ps, RA);
+		else if (ps->a->index <= ps->size_b)
 		{
 			do_op(ps, PB);
 			do_op(ps, RB);
@@ -48,12 +51,14 @@ static void	push_chunks(t_ps *ps, int range)
 }
 
 /*
-** Chunk sort. Phase 2: the largest in b is always index
+** Chunk sort. Phase 2: the 3 largest left in a are sorted with
+** sort_small. Phase 3: the largest in b is always index
 ** size_b - 1. Brings it to the top of b and sends it to a (pa).
 */
 void	sort_medium(t_ps *ps)
 {
-	push_chunks(ps, int_sqrt(ps->size_a) * 3 / 2);
+	push_chunks(ps, int_sqrt(ps->size_a) * 3 / 2, ps->size_a - 3);
+	sort_small(ps);
 	while (ps->size_b > 0)
 	{
 		bring_to_top(ps, ps->size_b - 1, 1);

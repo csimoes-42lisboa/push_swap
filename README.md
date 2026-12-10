@@ -73,27 +73,35 @@ operations; insertion stays under ~10500 (the limit is 12000).
 
 ### Medium: chunks, O(n√n)
 
-1. Chunk width `k = 1.5·√n`. While **a** is not empty, look at its top:
+1. Chunk width `k = 1.5·√n`. While **a** has more than 3 numbers, look at
+   its top:
+   - one of the 3 largest → `ra` (they always stay in **a**);
    - index ≤ size of b → `pb` + `rb` (goes to the bottom of b);
    - index ≤ size of b + k → `pb` (stays on top of b);
    - otherwise → `ra`.
-2. Now **b** is "almost decreasing". The largest in **b** is always the index
+2. Sort the 3 numbers left in **a** (at most 2 operations).
+3. Now **b** is "almost decreasing". The largest in **b** is always the index
    `size of b - 1`: rotate **b** the shortest way to it and `pa`.
 
 Complexity: each full turn over **a** sends at least k elements to **b**, so
 there are at most n/k turns of up to n rotations → O(n²/k) = O(n√n).
-In phase 2, **b** is organized in ranges of size ~k, so the largest is O(√n)
+In phase 3, **b** is organized in ranges of size ~k, so the largest is O(√n)
 positions away from the top or the bottom → n·O(√n). Total **O(n√n)**.
 Memory: O(n).
 
 ### Complex: LSD radix sort, O(n log n)
 
-For each bit of the index (least significant first): go through all of stack
-**a**; bit 0 → `pb`, bit 1 → `ra`. Then `pa` until **b** is empty.
-Each pass is stable, so after the last bit the stack is sorted.
+1. Send to **b** every number except the 3 largest (`pb`; the 3 largest get
+   `ra`), and sort the 3 left in **a** (at most 2 operations).
+2. Radix on **b**, for each bit of the index (least significant first): go
+   through all of **b**; bit 1 → `pa`, bit 0 → `rb`. If it is not the last
+   bit, the ones sent to **a** come back with `pb`. Each pass is stable and
+   puts bit 1 above bit 0, so after the last bit **b** is decreasing.
+3. `pa` until **b** is empty.
 
-Complexity: there are ⌈log₂ n⌉ passes, each with n operations (`ra`/`pb`) and
-at most n `pa` → at most 2n·log₂ n = **O(n log n)**. Memory: O(n).
+Complexity: phase 1 is at most n operations. There are ⌈log₂ n⌉ passes, each
+with n operations (`pa`/`rb`) and at most n `pb` → at most n + 2n·log₂ n =
+**O(n log n)**. Memory: O(n).
 
 ### Adaptive
 
@@ -113,17 +121,18 @@ Rationale for the thresholds (0.2 and 0.5, the ones from the subject):
   "in the right region" and cost O(n√n).
 - **d ≥ 0.5**: very messy list; radix has a fixed cost (it does not depend on
   the initial order) and is O(n log n).
-- **Small lists**: there is no special case for size. In adaptive mode the
-  choice depends only on disorder, so even 3 or 5 numbers may be sorted with
-  chunks or radix (more operations than needed, but it follows the subject).
+- **Small lists**: there is no special case for size; the choice depends only
+  on disorder. Small lists stay cheap because chunks and radix always keep the
+  3 largest numbers in **a** and sort them with at most 2 operations (a step
+  done for every n). Worst cases: 2 operations for 3 numbers, 11 for 5.
 
 ### Measured results (worst case over 20 random lists)
 
 | Strategy | 100 numbers | 500 numbers |
 |----------|-------------|-------------|
 | simple   | 1664        | 33357       |
-| medium   | 607         | 5092        |
-| complex  | 1084        | 6784        |
+| medium   | 601         | 5062        |
+| complex  | 1118        | 7187        |
 
 Random lists have disorder ≈ 0.5, so adaptive uses complex on them.
 `--simple` is O(n²), so with 500 random numbers it is expected to go above the
