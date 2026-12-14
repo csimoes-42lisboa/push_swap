@@ -1,20 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                     :::      ::::::::      */
+/*                                                        :::      ::::::::   */
 /*   sort_medium.c                                      :+:      :+:    :+:   */
-/*                                                +:+ +:+         +:+         */
+/*                                                    +:+ +:+         +:+     */
 /*   By: csimoes <csimoes@student.42lisboa.com>     +#+  +:+       +#+        */
-/*                                            +#+#+#+#+#+   +#+               */
-/*   Created: 2026/12/10 12:00:00 by csimoes          #+#    #+#              */
-/*   Updated: 2026/12/10 12:00:00 by csimoes         ###   ########.fr        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/10 12:00:00 by csimoes           #+#    #+#             */
+/*   Updated: 2026/12/14 16:01:42 by csimoes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/*
-** Returns the integer square root of n (rounded down).
-*/
+// Returns the integer square root of n rounded down.
 static int	int_sqrt(int n)
 {
 	int	r;
@@ -25,13 +23,9 @@ static int	int_sqrt(int n)
 	return (r);
 }
 
-/*
-** Phase 1: sends a to b in chunks (ranges of indexes), except the
-** 3 largest (index >= big), which always stay in a (ra).
-** Accepts indexes up to size_b + range. The smaller ones
-** (<= size_b) go to the bottom of b (rb), so b ends roughly
-** decreasing: big ones on top.
-*/
+// Moves numbers from a to b in groups (chunks) of similar size.
+// Small numbers go to the bottom of b, the current group to the top.
+// The 3 biggest and the numbers not in the group yet stay in a.
 static void	push_chunks(t_ps *ps, int range, int big)
 {
 	while (ps->size_a > 3)
@@ -50,11 +44,8 @@ static void	push_chunks(t_ps *ps, int range, int big)
 	}
 }
 
-/*
-** Chunk sort. Phase 2: the 3 largest left in a are sorted with
-** sort_small. Phase 3: the largest in b is always index
-** size_b - 1. Brings it to the top of b and sends it to a (pa).
-*/
+// Chunk sort: sends most numbers from a to b with push_chunks, then sorts
+// the 3 biggest left in a and brings the biggest of b back, one by one.
 void	sort_medium(t_ps *ps)
 {
 	push_chunks(ps, int_sqrt(ps->size_a) * 3 / 2, ps->size_a - 3);

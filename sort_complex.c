@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                     :::      ::::::::      */
+/*                                                        :::      ::::::::   */
 /*   sort_complex.c                                     :+:      :+:    :+:   */
-/*                                                +:+ +:+         +:+         */
+/*                                                    +:+ +:+         +:+     */
 /*   By: csimoes <csimoes@student.42lisboa.com>     +#+  +:+       +#+        */
-/*                                            +#+#+#+#+#+   +#+               */
-/*   Created: 2026/12/10 12:00:00 by csimoes          #+#    #+#              */
-/*   Updated: 2026/12/10 12:00:00 by csimoes         ###   ########.fr        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/10 12:00:00 by csimoes           #+#    #+#             */
+/*   Updated: 2026/12/14 17:44:22 by csimoes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,12 +37,13 @@ static void	radix_pass(t_ps *ps, int bit, int last)
 	int	i;
 
 	i = ps->size_b;
-	while (i-- > 0)
+	while (i > 0)
 	{
 		if ((ps->b->index >> bit) & 1)
 			do_op(ps, PA);
 		else
 			do_op(ps, RB);
+		i--;
 	}
 	while (!last && ps->size_a > 3)
 		do_op(ps, PB);
