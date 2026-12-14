@@ -6,16 +6,13 @@
 /*   By: csimoes <csimoes@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 18:00:00 by csimoes           #+#    #+#             */
-/*   Updated: 2026/12/10 14:06:00 by csimoes          ###   ########.fr       */
+/*   Updated: 2026/12/11 18:16:22 by csimoes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/*
-** Sets every field of the program state to its starting value:
-** empty stacks, adaptive strategy, no bench, all counters at 0.
-*/
+//Initialize and clear the ps
 static void	ps_init(t_ps *ps)
 {
 	int	i;
@@ -32,14 +29,13 @@ static void	ps_init(t_ps *ps)
 	ps->bench = 0;
 	i = 0;
 	while (i < OP_COUNT)
-		ps->ops[i++] = 0;
+	{
+		ps->ops[i] = 0;
+		i++;
+	}
 }
 
-/*
-** Adaptive choice by the exact disorder d = mistakes / pairs
-** (compared without division, so there is no rounding):
-** d < 0.2 -> simple, d < 0.5 -> medium, otherwise -> complex.
-*/
+// choose strategy accordinng to disorder
 static t_strategy	choose_strategy(t_ps *ps)
 {
 	if (ps->mistakes * 5 < ps->pairs || ps->pairs == 0)
@@ -49,11 +45,8 @@ static t_strategy	choose_strategy(t_ps *ps)
 	return (COMPLEX);
 }
 
-/*
-** Resolves the adaptive choice, then runs the chosen sort.
-** Does nothing if stack a is already sorted. The sort is picked
-** only by the strategy, whatever the size of the list.
-*/
+// Resolves the adaptive choice, then runs the chosen sort.
+// Does nothing if is already sorted.
 static void	run_strategy(t_ps *ps)
 {
 	if (ps->strategy == ADAPTIVE)
@@ -71,10 +64,6 @@ static void	run_strategy(t_ps *ps)
 		sort_complex(ps);
 }
 
-/*
-** Parses the arguments (prints Error on failure), gives each number
-** its index, measures the disorder, sorts and prints the bench.
-*/
 int	main(int argc, char **argv)
 {
 	t_ps	ps;

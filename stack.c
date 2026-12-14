@@ -6,16 +6,14 @@
 /*   By: csimoes <csimoes@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 18:00:00 by csimoes           #+#    #+#             */
-/*   Updated: 2026/12/10 12:58:47 by csimoes          ###   ########.fr       */
+/*   Updated: 2026/12/11 18:13:25 by csimoes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/*
-** Inserts node at the bottom of the circular list (before head).
-** If the list is empty, node becomes the head.
-*/
+// Inserts node at the bottom of the circular list.
+// If the list is empty, node becomes the head.
 void	link_back(t_node **head, t_node *node)
 {
 	if (!*head)
@@ -31,10 +29,8 @@ void	link_back(t_node **head, t_node *node)
 	(*head)->prev = node;
 }
 
-/*
-** Creates a node with value and adds it to the bottom of a.
-** Returns 0 if malloc fails.
-*/
+// Creates a node with value and adds it to the bottom of a.
+// Returns 0 if malloc fails and increase size of a.
 int	stack_add(t_ps *ps, int value)
 {
 	t_node	*node;
@@ -49,9 +45,7 @@ int	stack_add(t_ps *ps, int value)
 	return (1);
 }
 
-/*
-** Breaks the circle and frees every node. Sets *head to NULL.
-*/
+// Clear and free list
 void	stack_free(t_node **head)
 {
 	t_node	*next;
@@ -67,10 +61,9 @@ void	stack_free(t_node **head)
 	}
 }
 
-/*
-** Gives each node its index: how many values are smaller than it
-** (its position in the sorted list, from 0 to size - 1).
-*/
+// Calculate and assign to each node its index from 0 to size - 1.
+// index its the position the number should be for the list to be
+// in the correct order.
 void	assign_index(t_node *a, int size)
 {
 	t_node	*cmp;
@@ -83,20 +76,19 @@ void	assign_index(t_node *a, int size)
 		a->index = 0;
 		cmp = a->next;
 		j = 1;
-		while (j++ < size)
+		while (j < size)
 		{
 			if (cmp->value < a->value)
 				a->index++;
 			cmp = cmp->next;
+			j++;
 		}
 		a = a->next;
 		i++;
 	}
 }
 
-/*
-** Returns 1 if the values are in ascending order from the top.
-*/
+// Returns 1 if the values are already in correct order
 int	is_sorted(t_node *a, int size)
 {
 	int	i;

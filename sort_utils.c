@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                     :::      ::::::::      */
+/*                                                        :::      ::::::::   */
 /*   sort_utils.c                                       :+:      :+:    :+:   */
-/*                                                +:+ +:+         +:+         */
+/*                                                    +:+ +:+         +:+     */
 /*   By: csimoes <csimoes@student.42lisboa.com>     +#+  +:+       +#+        */
-/*                                            +#+#+#+#+#+   +#+               */
-/*   Created: 2026/12/10 12:00:00 by csimoes          #+#    #+#              */
-/*   Updated: 2026/12/10 12:00:00 by csimoes         ###   ########.fr        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/10 12:00:00 by csimoes           #+#    #+#             */
+/*   Updated: 2026/12/11 18:28:53 by csimoes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,10 +44,8 @@ void	bring_to_top(t_ps *ps, int index, int in_b)
 			do_op(ps, RRA + in_b);
 }
 
-/*
-** Sorts 2 or 3 elements of a with at most 2 operations:
-** moves the largest to the bottom, then swaps the top two if needed.
-*/
+// Sorts 2 or 3 elements of a with at most 2 operations:
+// moves the largest to the bottom, then swaps the top two if needed.
 void	sort_small(t_ps *ps)
 {
 	t_node	*a;

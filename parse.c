@@ -1,20 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                     :::      ::::::::      */
+/*                                                        :::      ::::::::   */
 /*   parse.c                                            :+:      :+:    :+:   */
-/*                                                +:+ +:+         +:+         */
+/*                                                    +:+ +:+         +:+     */
 /*   By: csimoes <csimoes@student.42lisboa.com>     +#+  +:+       +#+        */
-/*                                            +#+#+#+#+#+   +#+               */
-/*   Created: 2026/12/08 18:00:00 by csimoes          #+#    #+#              */
-/*   Updated: 2026/12/08 18:00:00 by csimoes         ###   ########.fr        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/08 18:00:00 by csimoes           #+#    #+#             */
+/*   Updated: 2026/12/11 13:57:10 by csimoes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/*
-** Returns 1 if the two strings are equal, 0 otherwise.
-*/
+// Returns 1 if the two strings are equal, 0 if not.
 static int	str_eq(const char *a, const char *b)
 {
 	while (*a && *a == *b)
@@ -25,10 +23,7 @@ static int	str_eq(const char *a, const char *b)
 	return (*a == *b);
 }
 
-/*
-** If s is a known flag, applies it and returns 1.
-** Otherwise returns 0 (s must then be a list of numbers).
-*/
+// checks for flags and set them in case is found
 static int	set_flag(t_ps *ps, const char *s)
 {
 	if (str_eq(s, "--simple"))
@@ -46,10 +41,8 @@ static int	set_flag(t_ps *ps, const char *s)
 	return (1);
 }
 
-/*
-** Reads one integer (optional sign + digits) from *str.
-** Fails on non-digits or int overflow. Moves *str past the number.
-*/
+// looks for numbers on str and output them to out and return 1
+// in case of error and out of int limits return 0 
 static int	read_int(const char **str, int *out)
 {
 	const char	*s;
@@ -67,7 +60,8 @@ static int	read_int(const char **str, int *out)
 	n = 0;
 	while (*s >= '0' && *s <= '9')
 	{
-		n = n * 10 + (*s++ - '0');
+		n = n * 10 + (*s - '0');
+		s++;
 		if (n - (sign < 0) > INT_MAX)
 			return (0);
 	}
@@ -78,10 +72,7 @@ static int	read_int(const char **str, int *out)
 	return (1);
 }
 
-/*
-** Reads every space-separated number of s into stack a.
-** Returns 0 on error or if s has no number at all.
-*/
+// parse string populating ps list with values found
 static int	parse_str(t_ps *ps, const char *s)
 {
 	int	value;
@@ -101,10 +92,7 @@ static int	parse_str(t_ps *ps, const char *s)
 	return (found);
 }
 
-/*
-** Goes through argv: each argument is a flag or numbers.
-** Returns 0 on the first invalid argument.
-*/
+// Parses through argv: checking for flags, numbers and errors
 int	parse_args(t_ps *ps, int argc, char **argv)
 {
 	int	i;

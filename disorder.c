@@ -1,23 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                     :::      ::::::::      */
+/*                                                        :::      ::::::::   */
 /*   disorder.c                                         :+:      :+:    :+:   */
-/*                                                +:+ +:+         +:+         */
+/*                                                    +:+ +:+         +:+     */
 /*   By: csimoes <csimoes@student.42lisboa.com>     +#+  +:+       +#+        */
-/*                                            +#+#+#+#+#+   +#+               */
-/*   Created: 2026/12/10 12:00:00 by csimoes          #+#    #+#              */
-/*   Updated: 2026/12/10 12:00:00 by csimoes         ###   ########.fr        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/10 12:00:00 by csimoes           #+#    #+#             */
+/*   Updated: 2026/12/11 17:59:04 by csimoes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/*
-** Counts the pairs (i, j) where i comes before j and a[i] > a[j]
-** ("mistakes") and the total number of pairs n(n-1)/2.
-** Also stores the disorder rounded to hundredths of a percent
-** (0 = sorted, 10000 = reversed), used only for printing.
-*/
+// Counts the pairs out of order (mistakes) and the total number of
+// pairs (pairs). Use both of them to calculate disorder
 void	compute_disorder(t_ps *ps)
 {
 	t_node	*a;
@@ -27,15 +23,17 @@ void	compute_disorder(t_ps *ps)
 
 	a = ps->a;
 	i = 0;
-	while (i++ < ps->size_a)
+	while (i < ps->size_a)
 	{
+		i++;
 		cmp = a->next;
 		j = i;
-		while (j++ < ps->size_a)
+		while (j < ps->size_a)
 		{
 			if (a->value > cmp->value)
 				ps->mistakes++;
 			cmp = cmp->next;
+			j++;
 		}
 		a = a->next;
 	}

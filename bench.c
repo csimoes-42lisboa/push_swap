@@ -1,20 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                     :::      ::::::::      */
+/*                                                        :::      ::::::::   */
 /*   bench.c                                            :+:      :+:    :+:   */
-/*                                                +:+ +:+         +:+         */
+/*                                                    +:+ +:+         +:+     */
 /*   By: csimoes <csimoes@student.42lisboa.com>     +#+  +:+       +#+        */
-/*                                            +#+#+#+#+#+   +#+               */
-/*   Created: 2026/12/10 12:00:00 by csimoes          #+#    #+#              */
-/*   Updated: 2026/12/10 12:00:00 by csimoes         ###   ########.fr        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/10 12:00:00 by csimoes           #+#    #+#             */
+/*   Updated: 2026/12/11 13:00:50 by csimoes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/*
-** Writes the string s to stderr.
-*/
+// Writes the string s to stderr.
 static void	put_str(const char *s)
 {
 	int	len;
@@ -25,10 +23,7 @@ static void	put_str(const char *s)
 	write(2, s, len);
 }
 
-/*
-** Writes the non-negative number n to stderr, digit by digit
-** (recursion prints the most significant digit first).
-*/
+// Print unsigned number to stderr
 static void	put_nbr(long n)
 {
 	char	c;
@@ -39,10 +34,7 @@ static void	put_nbr(long n)
 	write(2, &c, 1);
 }
 
-/*
-** Prints the bench line with the strategy name and its
-** complexity class. Adaptive shows the class it picked.
-*/
+// Prints the bench line with the strategy
 static void	put_strategy(t_ps *ps)
 {
 	put_str("[bench] strategy: ");
@@ -62,10 +54,8 @@ static void	put_strategy(t_ps *ps)
 		put_str("O(n log n)\n");
 }
 
-/*
-** Prints one bench line with the counters of the operations
-** from first to last (names come from OP_NAMES).
-*/
+// Prints one bench line with the counters of the operations
+// from first to last (names come from OP_NAMES).
 static void	put_ops(t_ps *ps, t_op first, t_op last)
 {
 	char	*name;
@@ -83,10 +73,7 @@ static void	put_ops(t_ps *ps, t_op first, t_op last)
 	put_str("\n");
 }
 
-/*
-** Prints the --bench report to stderr: disorder (2 decimals),
-** strategy, total number of operations and each operation count.
-*/
+// Prints the --bench report to stderr
 void	print_bench(t_ps *ps)
 {
 	long	total;
