@@ -1,20 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                     :::      ::::::::      */
+/*                                                        :::      ::::::::   */
 /*   validate.c                                         :+:      :+:    :+:   */
-/*                                                +:+ +:+         +:+         */
+/*                                                    +:+ +:+         +:+     */
 /*   By: csimoes <csimoes@student.42lisboa.com>     +#+  +:+       +#+        */
-/*                                            +#+#+#+#+#+   +#+               */
-/*   Created: 2026/12/08 18:00:00 by csimoes          #+#    #+#              */
-/*   Updated: 2026/12/08 18:00:00 by csimoes         ###   ########.fr        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/08 18:00:00 by csimoes           #+#    #+#             */
+/*   Updated: 2026/12/14 13:20:43 by csimoes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/*
-** Returns 1 if any value appears twice in the stack.
-*/
+// Returns 1 if any value appears twice in the stack.
 int	has_duplicates(t_node *a, int size)
 {
 	t_node	*cmp;

@@ -1,21 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                     :::      ::::::::      */
+/*                                                        :::      ::::::::   */
 /*   ops.c                                              :+:      :+:    :+:   */
-/*                                                +:+ +:+         +:+         */
+/*                                                    +:+ +:+         +:+     */
 /*   By: csimoes <csimoes@student.42lisboa.com>     +#+  +:+       +#+        */
-/*                                            +#+#+#+#+#+   +#+               */
-/*   Created: 2026/12/08 18:00:00 by csimoes          #+#    #+#              */
-/*   Updated: 2026/12/08 18:00:00 by csimoes         ###   ########.fr        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/08 18:00:00 by csimoes           #+#    #+#             */
+/*   Updated: 2026/12/14 13:20:15 by csimoes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/*
-** Swaps the values (and indexes) of the first two nodes.
-** Returns 0 if the stack has fewer than 2 elements.
-*/
+// Swaps the first two nodes of the same stack.
+// Returns 0 if have less than 2 elements.
 static int	swap(t_node *top)
 {
 	int	tmp;
@@ -31,10 +29,8 @@ static int	swap(t_node *top)
 	return (1);
 }
 
-/*
-** Moves the head one step: up = 1 is ra/rb (top goes to bottom),
-** up = 0 is rra/rrb (bottom goes to top). Needs 2+ elements.
-*/
+// Moves the head one step: up = 1 is ra/rb (top goes to bottom),
+// up = 0 is rra/rrb (bottom goes to top). Needs 2+ elements.
 static int	rotate(t_node **head, int up)
 {
 	if (!*head || (*head)->next == *head)
@@ -46,10 +42,8 @@ static int	rotate(t_node **head, int up)
 	return (1);
 }
 
-/*
-** Takes the top node of src and puts it on top of dst,
-** updating both sizes. Returns 0 if src is empty.
-*/
+// Takes the top node of src and puts it on top of dst,
+// updating both sizes. Returns 0 if src is empty.
 static int	push(t_node **dst, t_node **src, int *dst_size, int *src_size)
 {
 	t_node	*node;
@@ -72,10 +66,8 @@ static int	push(t_node **dst, t_node **src, int *dst_size, int *src_size)
 	return (1);
 }
 
-/*
-** Runs one operation on the stacks. If it changed something,
-** counts it and prints its name followed by a newline.
-*/
+// Runs one operation. If it changed something,
+// counts it and prints its name followed by a newline.
 void	do_op(t_ps *ps, t_op op)
 {
 	int	done;

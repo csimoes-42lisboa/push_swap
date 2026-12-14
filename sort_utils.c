@@ -6,17 +6,15 @@
 /*   By: csimoes <csimoes@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:00:00 by csimoes           #+#    #+#             */
-/*   Updated: 2026/12/11 18:28:53 by csimoes          ###   ########.fr       */
+/*   Updated: 2026/12/14 13:21:46 by csimoes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/*
-** Rotates stack a (in_b = 0) or b (in_b = 1) the shortest way
-** until the node with this index is on top. Upper half: ra/rb,
-** lower half: rra/rrb. RA + 1 = RB and RRA + 1 = RRB (enum order).
-*/
+// Rotates stack a (in_b = 0) or b (in_b = 1) the shortest way
+// until the node with this index is on top. Upper half: ra/rb,
+// lower half: rra/rrb. RA + 1 = RB and RRA + 1 = RRB (enum order).
 void	bring_to_top(t_ps *ps, int index, int in_b)
 {
 	t_node	*node;

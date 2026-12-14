@@ -6,17 +6,15 @@
 /*   By: csimoes <csimoes@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:00:00 by csimoes           #+#    #+#             */
-/*   Updated: 2026/12/12 12:19:17 by csimoes          ###   ########.fr       */
+/*   Updated: 2026/12/14 13:24:54 by csimoes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/*
-** Finds where index must go in a: the smallest index of a that is
-** greater than it. If there is none (it is the new largest), returns
-** the smallest index of a, so it lands just above the minimum.
-*/
+// Finds the smallest index of a that is greater than it. 
+// If there is none (it is the new largest), returns
+// the smallest index of a, so it lands just above the minimum.
 static int	insert_target(t_node *a, int size, int index)
 {
 	int	target;
