@@ -6,7 +6,7 @@
 /*   By: csimoes <csimoes@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:00:00 by csimoes           #+#    #+#             */
-/*   Updated: 2026/12/14 13:24:54 by csimoes          ###   ########.fr       */
+/*   Updated: 2026/12/14 15:21:24 by csimoes          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,6 @@ static int	insert_target(t_node *a, int size, int index)
 		return (min);
 	return (target);
 }
-
 
 // Insertion sort: sends all to b except 3, sorts those 3,
 // then inserts each top of b into its place in a: rotates a (shortest
