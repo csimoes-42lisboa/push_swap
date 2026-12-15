@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: csimoes <csimoes@student.42lisboa.com>     +#+  +:+       +#+        */
+/*   By: direzend <direzend@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 18:00:00 by csimoes           #+#    #+#             */
-/*   Updated: 2026/12/11 18:16:22 by csimoes          ###   ########.fr       */
+/*   Updated: 2026/12/15 16:27:51 by direzend         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ static void	run_strategy(t_ps *ps)
 		ps->adaptive = 1;
 		ps->strategy = choose_strategy(ps);
 	}
-	if (is_sorted(ps->a, ps->size_a))
+	if (ps->mistakes == 0)
 		return ;
 	if (ps->strategy == SIMPLE)
 		sort_simple(ps);

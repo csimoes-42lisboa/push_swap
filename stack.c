@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: csimoes <csimoes@student.42lisboa.com>     +#+  +:+       +#+        */
+/*   By: direzend <direzend@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 18:00:00 by csimoes           #+#    #+#             */
-/*   Updated: 2026/12/14 13:20:48 by csimoes          ###   ########.fr       */
+/*   Updated: 2026/12/15 16:36:31 by direzend         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,20 +86,4 @@ void	assign_index(t_node *a, int size)
 		a = a->next;
 		i++;
 	}
-}
-
-// Returns 1 if the values are already in correct order
-int	is_sorted(t_node *a, int size)
-{
-	int	i;
-
-	i = 1;
-	while (i < size)
-	{
-		if (a->value > a->next->value)
-			return (0);
-		a = a->next;
-		i++;
-	}
-	return (1);
 }
