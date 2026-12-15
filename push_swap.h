@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                     :::      ::::::::      */
+/*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
-/*                                                +:+ +:+         +:+         */
-/*   By: csimoes <csimoes@student.42lisboa.com>     +#+  +:+       +#+        */
-/*                                            +#+#+#+#+#+   +#+               */
-/*   Created: 2026/12/08 18:00:00 by csimoes          #+#    #+#              */
-/*   Updated: 2026/12/10 12:00:00 by csimoes         ###   ########.fr        */
+/*                                                    +:+ +:+         +:+     */
+/*   By: direzend <direzend@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/08 18:00:00 by csimoes           #+#    #+#             */
+/*   Updated: 2026/12/15 16:37:56 by direzend         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,6 @@ void	link_back(t_node **head, t_node *node);
 int		stack_add(t_ps *ps, int value);
 void	stack_free(t_node **head);
 void	assign_index(t_node *a, int size);
-int		is_sorted(t_node *a, int size);
 int		has_duplicates(t_node *a, int size);
 void	do_op(t_ps *ps, t_op op);
 void	compute_disorder(t_ps *ps);
