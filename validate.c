@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   validate.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: csimoes <csimoes@student.42lisboa.com>     +#+  +:+       +#+        */
+/*   By: direzend <direzend@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 18:00:00 by csimoes           #+#    #+#             */
-/*   Updated: 2026/12/14 13:20:43 by csimoes          ###   ########.fr       */
+/*   Updated: 2026/12/15 14:36:31 by direzend         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,12 +20,14 @@ int	has_duplicates(t_node *a, int size)
 	int		j;
 
 	i = 0;
-	while (i++ < size)
+	while (i < size)
 	{
+		i++;
 		cmp = a->next;
 		j = i;
-		while (j++ < size)
+		while (j < size)
 		{
+			j++;
 			if (cmp->value == a->value)
 				return (1);
 			cmp = cmp->next;
